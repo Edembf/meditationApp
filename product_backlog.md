@@ -8,10 +8,10 @@ This backlog outlines all the user stories required for the Meditation/Habit Tra
 
 | ID | Title | Description | Labels |
 |:---|:---|:---|:---|
-| #1 | User Registration | Register with username, email, and password to create an account. | `enhancement`, `priority: high` |
-| #2 | Account Login | Login using email and password to access the dashboard. | `enhancement`, `priority: high` |
+| #1 | User Registration | Register with username, email, and password using Firebase Authentication. | `enhancement`, `priority: high` |
+| #2 | Account Login | Sign in with Firebase Authentication to access the dashboard. | `enhancement`, `priority: high` |
 | #3 | Input Validation | Receive feedback/error messages for missing or invalid details. | `bug`, `priority: high` |
-| #4 | Data Persistence | Store user details in local storage for session persistence. | `enhancement`, `priority: medium` |
+| #4 | Data Persistence | Firebase Authentication persists the signed-in session; keep profile credentials out of app storage. | `enhancement`, `priority: medium` |
 | #17| Secure Logout | Clear session data and redirect to login page upon logout. | `enhancement`, `priority: high` |
 
 ---
@@ -58,6 +58,7 @@ This backlog outlines all the user stories required for the Meditation/Habit Tra
 ---
 
 ## 🛠️ Technical Summary
-- **Storage**: LocalStorage for user data, favorites, and themes.
+- **Authentication**: Firebase Authentication for email/password accounts and session persistence.
+- **Storage**: AsyncStorage for local app preferences; Firebase Auth manages credentials and session state.
 - **UI Framework**: Responsive layout with Banner images and custom Icons.
 - **State Management**: Real-time updates for theme switching and favorite toggles.

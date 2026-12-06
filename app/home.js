@@ -1,28 +1,16 @@
-import { useEffect, useState } from "react";
 import { SafeAreaView, ScrollView, View } from "react-native";
 import { COLORS, SIZES } from "../constants/theme";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import ScreenHeaderBtn from "../components/ScreenHeaderBtn";
 import Welcome from "../components/Welcome";
 import PopularMeditation from "../components/PopularMeditation";
 import DailyMeditation from "../components/DailyMeditation";
 import { useTheme } from "../context/ThemeProvider";
 import DailyQuote from "../components/DailyQuote";
+import { useAuth } from "../context/AuthContext";
 
 const Home = () => {
-    const [userDetails, setUserDetails] = useState(null);
-
-  useEffect(() => {
-    loadUserDetails();
-  }, []);
-
-  const loadUserDetails = async () => {
-    const user = await AsyncStorage.getItem("userDetails");
-    console.log("user", user);
-    setUserDetails(user);
-  };
-  const { theme, toggleTheme } = useTheme();
-  console.log('theme',theme);
+  const { user } = useAuth();
+  const { theme } = useTheme();
 
   const isDarkMode = theme === "dark";
     return (
@@ -44,7 +32,7 @@ const Home = () => {
           testID="screensDisplay"
         >
 
-<Welcome userDetails={userDetails ? JSON.parse(userDetails) : null} isDarkMode={isDarkMode}/>
+<Welcome userDetails={user ? { userName: user.displayName || user.email } : null} isDarkMode={isDarkMode}/>
 <DailyQuote/>
 <PopularMeditation isDarkMode={isDarkMode}/>
 <DailyMeditation isDarkMode={isDarkMode}/>

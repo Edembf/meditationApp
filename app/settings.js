@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { Image, SafeAreaView, Text, View, ScrollView, TouchableOpacity } from "react-native";
+import React from "react";
+import { Alert, Image, SafeAreaView, Text, View, ScrollView, TouchableOpacity } from "react-native";
 import { COLORS, FONT, icons, SHADOWS, SIZES } from "../constants";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { signOut } from "firebase/auth";
 import ScreenHeaderBtn from "../components/ScreenHeaderBtn";
+import { useAuth } from "../context/AuthContext";
+import { auth } from "../lib/firebaseAuth";
+import { getAuthErrorMessage } from "../lib/authErrors";
 
 const Settings = () => {
-  const [userDetails, setUserDetails] = useState(null);
+  const { user } = useAuth();
   const router = useRouter();
 
   const settings = [
@@ -33,24 +36,13 @@ const Settings = () => {
     },
   ];
 
-  const loadUserDetails = async () => {
-    try {
-      const user = await AsyncStorage.getItem("userDetails");
-      if (user) {
-        setUserDetails(JSON.parse(user));
-      }
-    } catch (error) {
-      console.error("Error loading user details", error);
-    }
-  };
-
-  useEffect(() => {
-    loadUserDetails();
-  }, []);
-
   const handleLogout = async () => {
-    await AsyncStorage.removeItem("userDetails");
-    router.replace("/login"); // replace est souvent mieux pour le logout
+    try {
+      await signOut(auth);
+      router.replace("/login");
+    } catch (error) {
+      Alert.alert("Logout failed", getAuthErrorMessage(error, "sign out"));
+    }
   };
 
   return (
@@ -59,7 +51,7 @@ const Settings = () => {
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={{ flex: 1, padding: SIZES.medium }}>
           <View style={{ width: "100%" }} testID="userDetails">
-            {userDetails && (
+            {user && (
               <Text
                 style={{
                   fontFamily: FONT.regular,
@@ -67,7 +59,7 @@ const Settings = () => {
                   color: COLORS.secondary,
                 }}
               >
-                Hello {userDetails.userName}!
+                Hello {user.displayName || user.email}!
               </Text>
             )}
             <Text
