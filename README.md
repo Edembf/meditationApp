@@ -9,6 +9,19 @@ A mobile meditation app built in JavaScript using the Expo / React Native app st
 - Small, modular UI components (Top display, Tabs, Footer, Header buttons)
 - Centralized theme and icon constants for consistent styling
 
+## Authentication setup
+
+Signup and login use Firebase Authentication with the email/password provider. Passwords are sent to Firebase Authentication for account creation or sign-in; the app does not save passwords or fabricate session tokens. Firebase Auth owns the signed-in session, and the app observes that state to route users and restore sessions after relaunch.
+
+1. Create or select a Firebase project and register a **Web app** in its project settings. The Firebase JavaScript SDK is used for Expo's native and web targets.
+2. In **Firebase Console → Authentication → Sign-in method**, enable **Email/Password**.
+3. Copy `.env.example` to `.env` and fill in the web app configuration values from Firebase. Restart Expo after changing environment values.
+4. Run the app with `npm run start`.
+
+The `EXPO_PUBLIC_FIREBASE_*` values are client configuration and are included in the app bundle; they are not server credentials. Do not put a Firebase Admin SDK service-account key in this app. Restrict the Firebase API key to the APIs this project uses. If the app later stores private user data in Firestore or calls a protected backend, enforce access with Firestore Security Rules or server-side Firebase ID-token verification; client-side route protection alone does not secure data services.
+
+The previous demo stored credentials under the AsyncStorage key `userDetails`. The app removes that legacy record on startup. Those local demo accounts are not migrated; users must create new accounts in Firebase Authentication.
+
 ## Stack
 - Language: JavaScript (100%)
 - Framework / runtime: React Native (Expo-style app structure; app.json and App.js present)

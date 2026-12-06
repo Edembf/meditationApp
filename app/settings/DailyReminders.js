@@ -20,7 +20,6 @@ const DailyReminders = () => {
     const [selectedTime, setSelectedTime] = useState(new Date());
     const [showTimePicker, setShowTimePicker] = useState(false);
     const [manualTime, setManualTime] = useState("");
-    const [userDetails, setUserDetails] = useState(null);
     const requestPermissions = async () => {
     const { status } = await Notifications.requestPermissionsAsync();
     if (status !== 'granted') {
@@ -29,13 +28,8 @@ const DailyReminders = () => {
     };
     useEffect(() => {
     requestPermissions();
-    loadUserDetails();
     loadReminders();
     }, []);
-    const loadUserDetails = async () => {
-    const user = await AsyncStorage.getItem("userDetails");
-    setUserDetails(user ? JSON.parse(user) : {});
-    };
     const loadReminders = async () => {
     const storedReminders = await AsyncStorage.getItem("reminders");
     const allReminders = storedReminders ? JSON.parse(storedReminders) : [];
